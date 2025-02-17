@@ -17,4 +17,27 @@ class User {
     - String Surname
     + Collection<? extends GrantedAuthority> getAuthorities()
 }
+class Test {
+    - int Id
+    - int UserId
+    - DateTime DateTimeStarted
+    - DateTime DateTimeCompleted
+    - List<Questions> Questions
+}
+
+class QuestionType {
+    <<enumeration>>
+    EnglishToWelsh
+    WelshToEnglish
+    WelshGender
+}
+
+class Question {
+    - int Id
+    - int TestId
+    - String QuestionText
+    - QuestionType TypeOfQuestion
+    - Noun CorrectAnswer
+    - List<Noun> PotentialAnswers
+}
 ```
