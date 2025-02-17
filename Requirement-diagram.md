@@ -1,14 +1,5 @@
-    requirementDiagram
-
-    functionalRequirement store nouns {
-    id: 1
-    text: store a list of nouns in both English and Welsh along with the gender.
-    risk: high
-    verifymethod: inspection
-    }
-
-    element system {
-    type: simulation
-    }
-
-    system - satisfies -> store nouns
+sequenceDiagram
+    Student->>+System: Request to take a test
+    System->>+Student: Generate 20 question test on-demand, and deliver
+    Student->>+System: Submit my answers
+    System->>+Student: Return results
