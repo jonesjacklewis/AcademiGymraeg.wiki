@@ -22,7 +22,6 @@ class Test {
     - int UserId
     - DateTime DateTimeStarted
     - DateTime DateTimeCompleted
-    - List<Questions> Questions
 }
 
 class QuestionType {
