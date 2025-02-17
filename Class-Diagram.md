@@ -37,7 +37,7 @@ class Question {
     - int TestId
     - String QuestionText
     - QuestionType TypeOfQuestion
-    - Noun CorrectAnswer
-    - List<Noun> PotentialAnswers
+    - String CorrectAnswer
+    - List[String] PotentialAnswers
 }
 ```
