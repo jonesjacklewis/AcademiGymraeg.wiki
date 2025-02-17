@@ -15,7 +15,7 @@ class User {
     - String Password
     - String FirstName
     - String Surname
-    + Collection<? extends GrantedAuthority> getAuthorities()
+    + Collection[? extends GrantedAuthority] getAuthorities()
 }
 class Test {
     - int Id
