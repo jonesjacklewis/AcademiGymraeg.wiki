@@ -37,7 +37,6 @@ class Question {
     - String QuestionText
     - QuestionType TypeOfQuestion
     - String CorrectAnswer
-    - List[String] PotentialAnswers
     - String UserSelectedAnswer
 }
 ```
