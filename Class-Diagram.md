@@ -18,7 +18,7 @@ class Noun {
 class User {
     - int Id
     - String Email
-    - String Password
+    - String HashedPassword
     - String FirstName
     - String Surname
     + Collection[? extends GrantedAuthority] getAuthorities()
