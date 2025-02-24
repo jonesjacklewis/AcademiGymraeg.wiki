@@ -3,9 +3,15 @@
 title: Class Diagram
 ---
 classDiagram
+class Gender {
+    <<enum>>
+    Masculine
+    Feminine
+    Plural
+}
 class Noun {
     - int Id
-    - String Gender
+    - Enum[Gender] Gender
     - String WelshNoun
     - String EnglishNoun
 }
@@ -25,7 +31,7 @@ class Test {
 }
 
 class QuestionType {
-    <<enumeration>>
+    <<enum>>
     EnglishToWelsh
     WelshToEnglish
     WelshGender
