@@ -28,6 +28,8 @@ class Test {
     - int UserId
     - DateTime DateTimeStarted
     - DateTime DateTimeCompleted
+    - int NumberCorrect
+    - int NumberOfQuestions Default 20
 }
 
 class QuestionType {
