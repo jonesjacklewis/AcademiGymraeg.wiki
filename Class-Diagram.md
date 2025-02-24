@@ -34,7 +34,7 @@ class QuestionType {
     <<enum>>
     EnglishToWelsh
     WelshToEnglish
-    WelshGender
+    Gender
 }
 
 class Question {
