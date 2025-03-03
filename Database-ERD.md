@@ -11,15 +11,6 @@ erDiagram
         string FirstName
         string Surname
     }
-    QUESTION |o--||{ NOUN : contains
-    QUESTION {
-        int Id
-        int TestId
-        string QuestionTest
-        tinyint QuestionType
-        string CorrectAnswer
-        string UserSelectedAnswer
-    }
     TEST |--||{ QUESTION : contains
     TEST {
         int Id
@@ -29,6 +20,15 @@ erDiagram
         int NumberCorrect
         int NumberOfQuestions
     }
+    QUESTION |o--||{ NOUN : contains
+    QUESTION {
+        int Id
+        int TestId
+        string QuestionTest
+        tinyint QuestionType
+        string CorrectAnswer
+        string UserSelectedAnswer
+    }    
     NOUN {
         int Id
         tinyint Gender
