@@ -3,20 +3,36 @@
 title: Database ERD
 ---
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    CUSTOMER {
-        string name
-        string custNumber
-        string sector
+    USER |--||{ TEST : takes
+    USER {
+        int Id
+        string Email
+        string HashedPassword
+        string FirstName
+        string Surname
     }
-    ORDER ||--|{ LINE-ITEM : contains
-    ORDER {
-        int orderNumber
-        string deliveryAddress
+    QUESTION |o--||{ NOUN : contains
+    QUESTION {
+        int Id
+        int TestId
+        string QuestionTest
+        tinyint QuestionType
+        string CorrectAnswer
+        string UserSelectedAnswer
     }
-    LINE-ITEM {
-        string productCode
-        int quantity
-        float pricePerUnit
+    TEST |--||{ QUESTION : contains
+    TEST {
+        int Id
+        int UserId
+        DateTime DateTimeStarted
+        DateTime DateTimeCompleted
+        int NumberCorrect
+        int NumberOfQuestions
+    }
+    NOUN {
+        int Id
+        tinyint Gender
+        string WelshNoun
+        string EnglishNoun
     }
 ```
