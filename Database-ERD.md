@@ -20,7 +20,7 @@ erDiagram
         int NumberCorrect
         int NumberOfQuestions
     }
-    QUESTION |o--|{ NOUN : contains
+    QUESTION }o--|{ NOUN : contains
     QUESTION {
         int Id
         int TestId
