@@ -3,7 +3,7 @@
 title: Database ERD
 ---
 erDiagram
-    USER |--||{ TEST : takes
+    USER ||--|{ TEST : takes
     USER {
         int Id
         string Email
@@ -11,7 +11,7 @@ erDiagram
         string FirstName
         string Surname
     }
-    TEST |--||{ QUESTION : contains
+    TEST ||--|{ QUESTION : contains
     TEST {
         int Id
         int UserId
@@ -20,7 +20,7 @@ erDiagram
         int NumberCorrect
         int NumberOfQuestions
     }
-    QUESTION |o--||{ NOUN : contains
+    QUESTION |o--|{ NOUN : contains
     QUESTION {
         int Id
         int TestId
