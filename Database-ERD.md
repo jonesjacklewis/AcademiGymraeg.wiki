@@ -1,1 +1,6 @@
-.
+```mermaid
+---
+title: Database ERD
+---
+
+```
