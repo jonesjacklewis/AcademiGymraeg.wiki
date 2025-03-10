@@ -4,8 +4,8 @@ title: Sequence Diagram - Storing tests
 ---
 sequenceDiagram
     Student->>TestController: Click "Take a test"
-    TestController->>TestRepository: CreateTest()
-    TestRespository->>Test: Create Test
+    TestController->>TestRepository: Create Test 
+    TestRepository->>Test: Create Instance
     Test->>QuestionRepository: Create Question
     QuestionRepository->>NounRepository: Retrieve random Noun object
     NounRepostitory->>QuestionRepository: Return Noun object
