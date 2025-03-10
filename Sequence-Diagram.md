@@ -3,8 +3,20 @@
 title: Sequence Diagram - Storing tests
 ---
 sequenceDiagram
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-    Alice-)John: See you later!
-
+    Student->>TestController: Click "Take a test"
+    TestController->>TestRepository: CreateTest()
+    TestRespository->>Test: Create Test
+    Test->>QuestionRepository: Create Question
+    QuestionRepository->>NounRepository: Retrieve random Noun object
+    NounRepostitory->>QuestionRepository: Return Noun object
+    QuestionRepository->>Question: Create Instance with Noun object
+    Question->>Question: Select random Question Type
+    Question->>QuestionRepository: Return Question object
+    Test->>QuestionRepository: Create Question
+    QuestionRepository->>NounRepository: Retrieve random Noun object
+    NounRepostitory->>QuestionRepository: Return Noun object
+    QuestionRepository->>Question: Create Instance with Noun object
+    Question->>Question: Select random Question Type
+    Question->>QuestionRepository: Return Question object
+    Test->>Test: Repeat until QuestionRepository holds 20 Question objects
 ```
