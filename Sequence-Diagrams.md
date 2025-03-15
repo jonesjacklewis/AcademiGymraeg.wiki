@@ -27,6 +27,9 @@ sequenceDiagram
 
 ```
 
+===========================================================================================
+
+
 ```mermaid
 ---
 title: Updating a Test
@@ -43,6 +46,9 @@ sequenceDiagram
     TestService->>TestController: Return question and testID
     TestController->>Model: Display question
 ```
+
+===========================================================================================
+
 
 ```mermaid
 ---
@@ -65,7 +71,7 @@ sequenceDiagram
     TestController->>Model: Display total score
 ```
 
-===================================================================
+===========================================================================================
 
 ```mermaid
 ---
