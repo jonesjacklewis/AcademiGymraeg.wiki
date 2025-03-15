@@ -12,7 +12,7 @@ sequenceDiagram
     TestService->>NounRepository: Select random noun
     NounRepository->>Database: SELECT * FROM Noun WHERE NounID="randomnumber"
     Database->>NounRepository: Return Noun record
-    NounRespository->>TestService: Return Noun object
+    NounRepository->>TestService: Return Noun object
     TestService->>TestService: Select random QuestionType Enum value
     TestService->>TestService: Calculate correct answer
     TestService->>QuestionRepository: Insert a Question (passing TestID, Noun.getID, QuestionType, CorrectAnswer)
@@ -21,7 +21,7 @@ sequenceDiagram
     TestService->>QuestionRepository: Retrieve first unanswered question
     QuestionRepository->>Database: SELECT FIRST FROM QUESTION where ActualAnswer=NULL
     Database->>QuestionRepository: Return question
-    QuestionRepostitory->>TestService: Return question
+    QuestionRepository->>TestService: Return question
     TestService->>TestController: Return question
     TestController->>Student: Display question
 ```
