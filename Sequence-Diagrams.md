@@ -64,7 +64,9 @@ sequenceDiagram
     TestService->>TestController: Return total score
     TestController->>Model: Display total score
 ```
+================================================================================================================================
 
+```mermaid
 title: Abandoned tests
 ---
 sequenceDiagram
