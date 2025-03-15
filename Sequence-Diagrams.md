@@ -95,7 +95,7 @@ title: Viewing a test
 sequenceDiagram
     Model->>TestController: View all previous tests (passing userID)
     TestController->>TestService: GetAllTestsForUser (passing userID)  
-    TestService->>TestRepository: Get all questions for this user (passing userID)
+    TestService->>TestRepository: Get all tests for this user (passing userID)
     TestRepository->>Database: SELECT * FROM TEST where UserID=UserID
     Database->>TestRepository: Return all matching records
     TestRepository->>TestService: Return all Test objects
