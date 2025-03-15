@@ -103,7 +103,7 @@ sequenceDiagram
     QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=testID
     Database->>QuestionRepository: Return all matching records
     QuestionRepository->>TestService: Return all Question objects
-    TestService->>TestController: Return first Test objects and all Question Objects
+    TestService->>TestController: Return first Test object and all Question Objects
     TestController->>Model: Update with test, and all questions for test
     TestController->>TestController: Repeat process for all tests associated with the user
     TestController->>Model: Display all tests and questions
