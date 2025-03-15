@@ -3,7 +3,7 @@
 title: Starting a Test
 ---
 sequenceDiagram
-    Student->>TestController: Click "Take a test", store UserID
+    Model->>TestController: Click "Take a test", store UserID
     TestController->>TestService: Start Test
     TestService->>TestRepository: Insert a Test (passing UserID)
     TestRepository->>Database: INSERT INTO Test
@@ -23,7 +23,7 @@ sequenceDiagram
     Database->>QuestionRepository: Return question
     QuestionRepository->>TestService: Return question
     TestService->>TestController: Return question and testID
-    TestController->>Student: Display question
+    TestController->>Model: Display question
 
 ```
 
@@ -32,7 +32,7 @@ sequenceDiagram
 title: Updating a Test
 ---
 sequenceDiagram
-    Student->>TestController: Submit an answer, store QuestionID
+    Model->>TestController: Submit an answer, store QuestionID
     TestController->>TestService: UpdateQuestion (passing answer and QuestionID)    
     TestService->>QuestionRepository: Update question (passing in question ID)
     QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
@@ -41,5 +41,26 @@ sequenceDiagram
     Database->>QuestionRepository: Return question
     QuestionRepository->>TestService: Return question
     TestService->>TestController: Return question and testID
-    TestController->>Student: Display question
+    TestController->>Model: Display question
+```
+
+```mermaid
+---
+title: Completing a Test
+---
+sequenceDiagram
+    Model->>TestController: Submit test or Submit last answer, store QuestionID and TestID
+    TestController->>TestService: UpdateQuestion (passing answer and QuestionID)    
+    TestService->>QuestionRepository: Update question (passing in question ID)
+    QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
+    TestController->>TestService: GetScore (Passing in TestID)
+    TestService->>QuestionRepository: Get all questions for this test
+    QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=TestID
+    Database->>QuestionRepository: Return all matching records
+    QuestionRepository->>TestService: Return all matching question objects
+    TestService->>Question: Call GetScore
+    Question->>TestService: Return CorrectAnswer==ActualAnswer (pass/fail)
+    TestService->>TestService: Repeat until scores retrieved for all questions
+    TestService->>TestController: Return total score
+    TestController->>Model: Display total score
 ```
