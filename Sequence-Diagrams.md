@@ -64,3 +64,14 @@ sequenceDiagram
     TestService->>TestController: Return total score
     TestController->>Model: Display total score
 ```
+
+title: Abandoned tests
+---
+sequenceDiagram
+    Model->>TestController: Test cancelled, or browser closed, or connection lost (passing in testID)
+    TestController->>TestService: DeleteTest (passing testID)  
+    TestService->>QuestionRepository: Delete all questions for this test (passing testID)
+    QuestionRepository->>Database: DELETE * FROM QUESTION where TestID=TestID
+    TestService->>QuestionRepository: Delete this test (passing testID)
+    QuestionRepository->>Database: DELETE * FROM Test where TestID=TestID
+```
