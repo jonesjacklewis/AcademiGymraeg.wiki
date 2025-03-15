@@ -22,14 +22,14 @@ sequenceDiagram
     QuestionRepository->>Database: SELECT FIRST FROM QUESTION where ActualAnswer=NULL
     Database->>QuestionRepository: Return question
     QuestionRepository->>TestService: Return question
-    TestService->>TestController: Return question
+    TestService->>TestController: Return question and testID
     TestController->>Student: Display question
 
 ```
 
 ```mermaid
 ---
-title: Starting a Test
+title: Updating a Test
 ---
 sequenceDiagram
     Student->>TestController: Click "Take a test", store UserID
