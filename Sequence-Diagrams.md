@@ -18,7 +18,7 @@ sequenceDiagram
     TestService->>QuestionRepository: Insert a Question (passing TestID, Noun.getID, QuestionType, CorrectAnswer)
     QuestionRepository->>Database: INSERT INTO Question    
     TestService->>TestService: Repeat until 20 Question objects created
-    TestService->>QuestionRepository->>Retrieve unanswered question
+    TestService->>QuestionRepository: Retrieve first unanswered question
     QuestionRepository->>Database: SELECT FIRST FROM QUESTION where ActualAnswer=NULL
     Database->>QuestionRepository: Return question
     QuestionRepostitory->>TestService: Return question
