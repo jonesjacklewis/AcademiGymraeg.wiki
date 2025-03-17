@@ -32,33 +32,14 @@ sequenceDiagram
 
 ```mermaid
 ---
-title: Updating a Test
----
-sequenceDiagram
-    Model->>TestController: Submit an answer, store QuestionID
-    TestController->>TestService: UpdateQuestion (passing answer and QuestionID)    
-    TestService->>QuestionRepository: Update question (passing in question ID)
-    QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
-    TestService->>QuestionRepository: Retrieve next unanswered question
-    QuestionRepository->>Database: SELECT FIRST FROM QUESTION where ActualAnswer=NULL
-    Database->>QuestionRepository: Return question
-    QuestionRepository->>TestService: Return question
-    TestService->>TestController: Return question and testID
-    TestController->>Model: Display question
-```
-
-===========================================================================================
-
-
-```mermaid
----
 title: Completing a Test
 ---
 sequenceDiagram
-    Model->>TestController: Submit test or Submit last answer, store QuestionID and TestID
+    Model->>TestController: Click "Submit test", pass QuestionIDs and TestID
     TestController->>TestService: UpdateQuestion (passing answer and QuestionID)    
     TestService->>QuestionRepository: Update question (passing in question ID)
     QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
+    TestController->>TestController: Repeat "UpdateQuestion" for all 20 questions
     TestController->>TestService: GetScore (Passing in TestID)
     TestService->>QuestionRepository: Get all questions for this test
     QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=TestID
