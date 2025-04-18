@@ -5,31 +5,32 @@ title: Class Diagram
 classDiagram
 class Gender {
     <<enum>>
-    Masculine
-    Feminine
-    Plural
+    MASCULINE
+    FEMININE
+    PLURAL
 }
 class Noun {
-    - int Id
+    - Long nounId
     - Enum[Gender] Gender
     - String WelshNoun
     - String EnglishNoun
 }
 class User {
-    - int Id
-    - String Email
-    - String HashedPassword
-    - String FirstName
-    - String Surname
+    - Long userId
+    - String emailAddress
+    - String password
+    - String forename
+    - bool admin
+    - bool instructor
     + Collection[? extends GrantedAuthority] getAuthorities()
 }
 class Test {
-    - int Id
-    - int UserId
-    - DateTime DateTimeStarted
-    - DateTime DateTimeCompleted
-    - int NumberCorrect
-    - int NumberOfQuestions Default 20
+    - int testId
+    - User user
+    - ZonedDateTime startDateTime
+    - ZonedDateTime endDateTime
+    - int numberCorrect
+    - int numberOfQuestions Default 20
 }
 
 class QuestionType {
