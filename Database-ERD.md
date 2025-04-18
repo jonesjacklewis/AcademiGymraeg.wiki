@@ -21,7 +21,7 @@ erDiagram
         int numberOfQuestions
         Long userId
     }
-    QUESTION }o--|{ NOUN : pertains to
+    QUESTION }o--|{ NOUN : pertains_to
     QUESTION {
         Long questionId
         int TestId
