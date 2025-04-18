@@ -23,17 +23,19 @@ erDiagram
     }
     QUESTION }o--|{ NOUN : contains
     QUESTION {
-        int Id
+        Long questionId
         int TestId
-        string QuestionTest
-        tinyint QuestionType
-        string CorrectAnswer
-        string UserSelectedAnswer
+        string questionString
+        tinyint questionType
+        string correctAnswer
+        string givenAnswer
+        Long nounId
+        Long testId
     }    
     NOUN {
-        int Id
-        tinyint Gender
-        string WelshNoun
-        string EnglishNoun
+        Long nounId
+        tinyint gender
+        string welshNoun
+        string englishNoun
     }
 ```
