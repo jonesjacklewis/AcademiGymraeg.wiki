@@ -5,20 +5,21 @@ title: Database ERD
 erDiagram
     USER ||--|{ TEST : takes
     USER {
-        int Id
-        string Email
-        string HashedPassword
-        string FirstName
-        string Surname
+        long userId
+        string emailAddress
+        string password
+        string forename
+        bool admin
+        bool instructor
     }
     TEST ||--|{ QUESTION : contains
     TEST {
-        int Id
-        int UserId
-        DateTime DateTimeStarted
-        DateTime DateTimeCompleted
-        int NumberCorrect
-        int NumberOfQuestions
+        Long testId
+        ZonedDateTime startTimeStarted
+        ZonedDateTime endDateTime
+        int numberCorrect
+        int numberOfQuestions
+        Long userId
     }
     QUESTION }o--|{ NOUN : contains
     QUESTION {
