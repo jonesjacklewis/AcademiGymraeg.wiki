@@ -45,7 +45,7 @@ class Question {
     - Noun noun
     - Test test
     - String questionString
-    - QuestionType questionType
+    - Enum[QuestionType] questionType
     - String correctAnswer
     - String givenAnswer
     + Boolean checkAnswer()
