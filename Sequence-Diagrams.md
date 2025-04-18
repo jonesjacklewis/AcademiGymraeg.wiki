@@ -36,21 +36,18 @@ sequenceDiagram
 title: Completing a Test
 ---
 sequenceDiagram
-    Model->>TestController: Click "Submit test", pass QuestionIDs and TestID
-    TestController->>TestService: UpdateQuestion (passing answer and QuestionID)    
-    TestService->>QuestionRepository: Update question (passing in question ID)
+    TestPage->>TestController: Click "Submit test", pass QuestionIDs and TestID
+    TestController->>QuestionRepository: Update question (passing in question ID)
     QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
     TestController->>TestController: Repeat "UpdateQuestion" for all 20 questions
-    TestController->>TestService: GetScore (Passing in TestID)
-    TestService->>QuestionRepository: Get all questions for this test
+    TestController->>QuestionRepository: Get all questions for this test
     QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=TestID
     Database->>QuestionRepository: Return all matching records
-    QuestionRepository->>TestService: Return all matching question objects
-    TestService->>Question: Call GetScore
-    Question->>TestService: Return CorrectAnswer==ActualAnswer (pass/fail)
-    TestService->>TestService: Repeat until scores retrieved for all questions
-    TestService->>TestController: Return total score
-    TestController->>Model: Display total score
+    QuestionRepository->>TestController: Return all matching question objects
+    TestController->>Question: Call GetScore
+    Question->>TestController: Return CorrectAnswer==ActualAnswer (pass/fail)
+    TestController->>TestController: Repeat until scores retrieved for all questions
+    TestController->>ResultsPage: Display total score
 ```
 
 ===========================================================================================
