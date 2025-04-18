@@ -84,7 +84,7 @@ sequenceDiagram
     Question->>TestController: Return CorrectAnswer==ActualAnswer (pass/fail)
     TestController->>TestController: Repeat until scores retrieved for all questions in the List
     TestController->>TestController: Calculate total score
-    TestController->>Model: Update with test, and results
+    TestController->>ResultsPage: Update with test, and results
     TestController->>TestController: Repeat process for all tests in the List
     TestController->>ResultsPage: Display all tests and questions
 ```
