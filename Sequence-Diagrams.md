@@ -37,7 +37,7 @@ title: Completing a Test
 ---
 sequenceDiagram
     TestPage->>TestController: Click "Submit test", pass QuestionIDs and TestID
-    TestController->>QuestionRepository: Update question (passing in question ID)
+    TestController->>QuestionRepository: Update question (passing in first question ID)
     QuestionRepository->>Database: UPDATE Question SET Answer=answer WHERE QuestionID=QuestionID
     TestController->>TestController: Repeat "UpdateQuestion" for all 20 questions
     TestController->>QuestionRepository: Get all questions for this test
@@ -57,11 +57,10 @@ sequenceDiagram
 title: Abandoned tests
 ---
 sequenceDiagram
-    Model->>TestController: Test cancelled, or browser closed, or connection lost (passing in testID)
-    TestController->>TestService: DeleteTest (passing testID)  
-    TestService->>QuestionRepository: Delete all questions for this test (passing testID)
+    TestPage->>TestController: Test cancelled, or browser closed, or connection lost (passing in testID)
+    TestController->>QuestionRepository: Delete all questions for this test (passing testID)
     QuestionRepository->>Database: DELETE * FROM QUESTION where TestID=TestID
-    TestService->>QuestionRepository: Delete this test (passing testID)
+    TestController->>QuestionRepository: Delete this test (passing testID)
     QuestionRepository->>Database: DELETE * FROM Test where TestID=TestID
 ```
 
