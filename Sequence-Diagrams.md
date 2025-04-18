@@ -3,27 +3,28 @@
 title: Starting a Test
 ---
 sequenceDiagram
-    Model->>TestController: Click "Take a test", store UserID
-    TestController->>TestService: Start Test
-    TestService->>TestRepository: Insert a Test (passing UserID)
+    HomePage->>TestController: Click "Take a test"
+    TestController->>TestRepository: Insert a Test (passing currentUser)
     TestRepository->>Database: INSERT INTO Test
     Database->>TestRepository: Return new TestID
-    TestRepository->>TestService: Return new TestID, store TestID
-    TestService->>NounRepository: Select random noun
-    NounRepository->>Database: SELECT * FROM Noun WHERE NounID="randomnumber"
-    Database->>NounRepository: Return Noun record
-    NounRepository->>TestService: Return Noun object
-    TestService->>TestService: Select random QuestionType Enum value
-    TestService->>TestService: Calculate correct answer
-    TestService->>QuestionRepository: Insert a Question (passing TestID, Noun.getID, QuestionType, CorrectAnswer)
-    QuestionRepository->>Database: INSERT INTO Question    
-    TestService->>TestService: Repeat until 20 Question objects created
-    TestService->>QuestionRepository: Retrieve first unanswered question
-    QuestionRepository->>Database: SELECT FIRST FROM QUESTION where ActualAnswer=NULL
-    Database->>QuestionRepository: Return question
-    QuestionRepository->>TestService: Return question
-    TestService->>TestController: Return question and testID
-    TestController->>Model: Display question
+    TestRepository->>TestConfigurer: Pass in new Test
+    TestConfigurer->>NounRepository: List all Nouns
+    NounRepository->>Database: SELECT * FROM Noun
+    Database->>NounRepository: Return all nouns
+    NounRepository->>TestConfigurer: Return all nouns in a List
+    TestConfigurer->>TestConfigurer: Select random Nouns from List, populate new List with selected Nouns
+    TestConfigurer->>QuestionConfigurer: Pass in new Test and List of random Nouns
+    QuestionConfigurer->>QuestionConfigurer: Get first Noun in List of Nouns
+    QuestionConfigurer->>QuestionConfigurer: Select a QuestionType Enum value
+    QuestionConfigurer->>QuestionRepository: Insert a Question (passing Test, Noun and QuestionType)
+    QuestionRepository->>Database: INSERT INTO Question
+    QuestionConfigurer->>QuestionConfigurer: Repeat last 4 steps for all Nouns in List    
+    TestConfigurer->>QuestionRepository: Retrieve first unanswered question
+    QuestionRepository->>Database: SELECT FIRST FROM QUESTION where TestID=Test.getID AND ActualAnswer=NULL
+    Database->>QuestionRepository: Return Question
+    QuestionRepository->>TestService: Return Question
+    TestService->>TestController: Return Question and Test
+    TestController->>TestPage: Display question
 
 ```
 
