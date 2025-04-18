@@ -2,7 +2,7 @@
 
 ## Documentation
 
-[Class Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Class-Diagram)<br>
+[Class Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Class-Diagram)/n
 [Sequence Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Sequence-Diagrams)
 [Entity Relationship Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Database-ERD)
 [Security Rules](https://docs.google.com/document/d/1ux-PHgGuwRHO89oUQNDB52moFUDCnxLG1g4rlCeZVv4/edit?usp=sharing)
