@@ -20,8 +20,8 @@ class User {
     - String emailAddress
     - String password
     - String forename
-    - bool admin
-    - bool instructor
+    - Boolean admin
+    - Boolean instructor
     + Collection[? extends GrantedAuthority] getAuthorities()
 }
 class Test {
@@ -35,17 +35,19 @@ class Test {
 
 class QuestionType {
     <<enum>>
-    EnglishToWelsh
-    WelshToEnglish
-    Gender
+    ENGLISH_TO_WELSH
+    WELSH_TO_ENGLISH
+    GENDER
 }
 
 class Question {
-    - int Id
-    - int TestId
-    - String QuestionText
-    - QuestionType TypeOfQuestion
-    - String CorrectAnswer
-    - String UserSelectedAnswer
+    - int questionId
+    - Noun noun
+    - Test test
+    - String questionString
+    - QuestionType questionType
+    - String correctAnswer
+    - String givenAnswer
+    + Boolean checkAnswer()
 }
 ```
