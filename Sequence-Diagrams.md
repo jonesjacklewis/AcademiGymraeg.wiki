@@ -43,10 +43,10 @@ sequenceDiagram
     TestController->>QuestionRepository: Get all questions for this test
     QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=TestID
     Database->>QuestionRepository: Return all matching records
-    QuestionRepository->>TestController: Return all matching question objects
+    QuestionRepository->>TestController: Return all matching question objects in a List
     TestController->>Question: Call GetScore
     Question->>TestController: Return CorrectAnswer==ActualAnswer (pass/fail)
-    TestController->>TestController: Repeat until scores retrieved for all questions
+    TestController->>TestController: Repeat until scores retrieved for all questions in the List
     TestController->>ResultsPage: Display total score
 ```
 
@@ -71,18 +71,20 @@ sequenceDiagram
 title: Viewing a test
 ---
 sequenceDiagram
-    Model->>TestController: View all previous tests (passing userID)
-    TestController->>TestService: GetAllTestsForUser (passing userID)  
-    TestService->>TestRepository: Get all tests for this user (passing userID)
-    TestRepository->>Database: SELECT * FROM TEST where UserID=UserID
+    HomePage->>TestController: View all previous tests (optional: passing userID)
+    TestController->>TestRepository: Get all tests (optional: passing userID)
+    TestRepository->>Database: SELECT * FROM TEST (optional: where UserID=UserID)
     Database->>TestRepository: Return all matching records
-    TestRepository->>TestService: Return all Test objects
-    TestService->>QuestionRepository: GetAllQuestionsForTest(passing testID for first test object)
+    TestRepository->>TestController: Return all Test objects in a List
+    TestController->>QuestionRepository: GetAllQuestionsForTest(passing testID for first test object)
     QuestionRepository->>Database: SELECT * FROM QUESTION where TestID=testID
     Database->>QuestionRepository: Return all matching records
-    QuestionRepository->>TestService: Return all Question objects
-    TestService->>TestController: Return first Test object and all Question Objects
-    TestController->>Model: Update with test, and all questions for test
-    TestController->>TestController: Repeat process for all tests associated with the user
-    TestController->>Model: Display all tests and questions
+    QuestionRepository->>TestController: Return all Question objects in a List
+    TestController->>Question: Call GetScore
+    Question->>TestController: Return CorrectAnswer==ActualAnswer (pass/fail)
+    TestController->>TestController: Repeat until scores retrieved for all questions in the List
+    TestController->>TestController: Calculate total score
+    TestController->>Model: Update with test, and results
+    TestController->>TestController: Repeat process for all tests in the List
+    TestController->>ResultsPage: Display all tests and questions
 ```
