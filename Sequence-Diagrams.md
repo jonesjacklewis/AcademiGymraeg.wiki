@@ -22,8 +22,8 @@ sequenceDiagram
     TestConfigurer->>QuestionRepository: Retrieve first unanswered question
     QuestionRepository->>Database: SELECT FIRST FROM QUESTION where TestID=Test.getID AND ActualAnswer=NULL
     Database->>QuestionRepository: Return Question
-    QuestionRepository->>TestService: Return Question
-    TestService->>TestController: Return Question and Test
+    QuestionRepository->>TestConfigurer: Return Question
+    TestConfigurer->>TestController: Return Question and Test
     TestController->>TestPage: Display question
 
 ```
