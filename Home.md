@@ -8,7 +8,7 @@
 * [Entity Relationship Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Database-ERD)
 * [Security Rules](https://docs.google.com/document/d/1ux-PHgGuwRHO89oUQNDB52moFUDCnxLG1g4rlCeZVv4/edit?usp=sharing)
 * [Initial Database Contents](https://docs.google.com/spreadsheets/d/1YredVNT6RbPaYUgCZ4Ihob4NhvHALeWjr9dZhgSda48/edit?usp=sharing)
-* [Validation Testing)(https://docs.google.com/document/d/1PR0hCalQG6kUXsvGZMLwgbrAKnC6PXAmLzgm-YGlFzU/edit?usp=sharing)
+* [Validation Testing](https://docs.google.com/document/d/1PR0hCalQG6kUXsvGZMLwgbrAKnC6PXAmLzgm-YGlFzU/edit?usp=sharing)
 
 ## Admin
 
