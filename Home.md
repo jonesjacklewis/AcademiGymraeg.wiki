@@ -3,7 +3,7 @@
 ## Documentation
 
 * [GUI Wireframes](https://www.figma.com/design/nSJwGiVnx4O51uOn3XfVeP/Academi-Gymraeg?node-id=0-1&p=f)
-* [Use Case Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Class-Diagram)
+* [Use Case Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Use-Case-Diagram-(Draw.io))
 * [Class Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Class-Diagram)
 * [Sequence Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Sequence-Diagrams)
 * [Entity Relationship Diagram](https://github.com/jonesjacklewis/AcademiGymraeg/wiki/Database-ERD)
